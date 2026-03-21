@@ -1,0 +1,102 @@
+version: "3.9"
+
+networks:
+  ssti-net:
+    driver: bridge
+
+services:
+  index:
+    build: ./index
+    ports: ["6000:80"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  jinja2:
+    build: ./jinja2
+    ports: ["6001:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  mako:
+    build: ./mako
+    ports: ["6002:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  tornado:
+    build: ./tornado
+    ports: ["6003:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  twig:
+    build: ./twig
+    ports: ["6004:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  smarty:
+    build: ./smarty
+    ports: ["6005:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  freemarker:
+    build: ./freemarker
+    ports: ["6006:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  velocity:
+    build: ./velocity
+    ports: ["6007:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  pebble:
+    build: ./pebble
+    ports: ["6008:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  thymeleaf:
+    build: ./thymeleaf
+    ports: ["6009:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  pug:
+    build: ./pug
+    ports: ["6010:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  ejs:
+    build: ./ejs
+    ports: ["6011:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  nunjucks:
+    build: ./nunjucks
+    ports: ["6012:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  handlebars:
+    build: ./handlebars
+    ports: ["6013:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  erb:
+    build: ./erb
+    ports: ["6014:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
+
+  go-template:
+    build: ./go-template
+    ports: ["6015:8080"]
+    networks: [ssti-net]
+    restart: unless-stopped
