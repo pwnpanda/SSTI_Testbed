@@ -1,0 +1,4 @@
+{
+    "require": { "smarty/smarty": "^4.0" },
+    "config": { "optimize-autoloader": true }
+}
