@@ -1,0 +1,10 @@
+{
+  "name": "ssti-pug",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "app.js",
+  "dependencies": {
+    "express": "4.21.2",
+    "pug": "3.0.3"
+  }
+}

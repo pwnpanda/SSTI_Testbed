@@ -1,0 +1,10 @@
+{
+  "name": "ssti-nunjucks",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "app.js",
+  "dependencies": {
+    "express": "4.21.2",
+    "nunjucks": "3.2.4"
+  }
+}
