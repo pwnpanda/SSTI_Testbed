@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <title>SSTI Test-Bed Lab</title>
   <style>
-    body { font-family: monospace; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    body { font-family: monospace; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
     h1 { border-bottom: 2px solid #333; }
     table { border-collapse: collapse; width: 100%; }
     th, td { border: 1px solid #ccc; padding: .5rem 1rem; text-align: left; }
     th { background: #f0f0f0; }
     a { color: #0066cc; }
     p.desc { color: #555; font-size: .9em; }
+    code { background: #f4f4f4; padding: .1rem .3rem; border-radius: 3px; font-size: .9em; }
+    tr:hover td { background: #fafafa; }
   </style>
 </head>
 <body>
@@ -18,42 +20,64 @@
   <p class="desc">
     Server-Side Template Injection (SSTI) occurs when user input is embedded into a
     template string and evaluated by the engine. Each service below renders your
-    payload directly — no sanitisation.
+    payload directly — no sanitisation. Use the probe to confirm execution.
   </p>
   <table>
     <thead>
-      <tr><th>Port</th><th>Engine</th><th>Language</th><th>Framework</th><th>Link</th></tr>
+      <tr>
+        <th>Port</th>
+        <th>Engine</th>
+        <th>Language</th>
+        <th>Framework</th>
+        <th>Probe (expect&nbsp;49)</th>
+        <th>Link</th>
+      </tr>
     </thead>
     <tbody>
       <tr><td>6001</td><td>Jinja2</td><td>Python</td><td>Flask</td>
+          <td><code>{{7*7}}</code></td>
           <td><a href="http://localhost:6001/" target="_blank">Open</a></td></tr>
       <tr><td>6002</td><td>Mako</td><td>Python</td><td>Flask</td>
+          <td><code>${7*7}</code></td>
           <td><a href="http://localhost:6002/" target="_blank">Open</a></td></tr>
       <tr><td>6003</td><td>Tornado</td><td>Python</td><td>Tornado</td>
+          <td><code>{{7*7}}</code></td>
           <td><a href="http://localhost:6003/" target="_blank">Open</a></td></tr>
       <tr><td>6004</td><td>Twig</td><td>PHP</td><td>Twig</td>
+          <td><code>{{7*7}}</code></td>
           <td><a href="http://localhost:6004/" target="_blank">Open</a></td></tr>
       <tr><td>6005</td><td>Smarty</td><td>PHP</td><td>Smarty</td>
+          <td><code>{7*7}</code></td>
           <td><a href="http://localhost:6005/" target="_blank">Open</a></td></tr>
       <tr><td>6006</td><td>FreeMarker</td><td>Java</td><td>Javalin</td>
+          <td><code>${7*7}</code></td>
           <td><a href="http://localhost:6006/" target="_blank">Open</a></td></tr>
       <tr><td>6007</td><td>Velocity</td><td>Java</td><td>Javalin</td>
+          <td><code>${7*7}</code></td>
           <td><a href="http://localhost:6007/" target="_blank">Open</a></td></tr>
       <tr><td>6008</td><td>Pebble</td><td>Java</td><td>Javalin</td>
+          <td><code>{{ 7*7 }}</code></td>
           <td><a href="http://localhost:6008/" target="_blank">Open</a></td></tr>
       <tr><td>6009</td><td>Thymeleaf</td><td>Java</td><td>Javalin</td>
+          <td><code>[[${7*7}]]</code></td>
           <td><a href="http://localhost:6009/" target="_blank">Open</a></td></tr>
       <tr><td>6010</td><td>Pug</td><td>Node.js</td><td>Express</td>
+          <td><code>p #{7*7}</code></td>
           <td><a href="http://localhost:6010/" target="_blank">Open</a></td></tr>
       <tr><td>6011</td><td>EJS</td><td>Node.js</td><td>Express</td>
+          <td><code>&lt;%= 7*7 %&gt;</code></td>
           <td><a href="http://localhost:6011/" target="_blank">Open</a></td></tr>
       <tr><td>6012</td><td>Nunjucks</td><td>Node.js</td><td>Express</td>
+          <td><code>{{ 7*7 }}</code></td>
           <td><a href="http://localhost:6012/" target="_blank">Open</a></td></tr>
       <tr><td>6013</td><td>Handlebars</td><td>Node.js</td><td>Express</td>
+          <td><code>{{greeting}}</code> (data binding)</td>
           <td><a href="http://localhost:6013/" target="_blank">Open</a></td></tr>
       <tr><td>6014</td><td>ERB</td><td>Ruby</td><td>Sinatra</td>
+          <td><code>&lt;%= 7*7 %&gt;</code></td>
           <td><a href="http://localhost:6014/" target="_blank">Open</a></td></tr>
       <tr><td>6015</td><td>text/template</td><td>Go</td><td>net/http</td>
+          <td><code>{{.user}}</code> (context binding)</td>
           <td><a href="http://localhost:6015/" target="_blank">Open</a></td></tr>
     </tbody>
   </table>
